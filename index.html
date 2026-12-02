@@ -90,25 +90,54 @@ p{margin:0 0 1.1em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 @media (max-width:820px){.two{grid-template-columns:1fr;gap:28px}}
 .team{margin-top:56px}
-.team h3{font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--accent-deep);margin:44px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.team h3{font-family:var(--sans);font-size:1.05rem;font-weight:700;color:var(--accent-deep);margin:48px 0 28px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .team h3:first-child{margin-top:0}
 .coord{display:grid;grid-template-columns:150px 1fr;gap:32px;align-items:center}
 .photo{width:100%;aspect-ratio:1;border-radius:50%;background:var(--ink-2);color:var(--accent-soft);display:grid;place-items:center;font-family:var(--serif);font-size:2rem;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
 .photo img.is-missing{display:none}
 .coord .name{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:8px;line-height:1.2}
 .coord p{color:var(--muted);margin-bottom:0}
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;justify-items:center}
-.people.two-up{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
-.person{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.person .photo{width:96px;flex:none;font-size:1.25rem}
-.person span{font-weight:600;color:var(--ink);line-height:1.3}
+/* Todas as pessoas: mesma largura, mesma foto, centralizadas linha a linha */
+.people{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 32px}
+.person{flex:0 0 210px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.person .photo{width:128px;flex:none;font-size:1.4rem;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--line)}
+.person span{font-weight:600;color:var(--ink);line-height:1.3;text-wrap:balance}
 @media (max-width:820px){
   .coord{grid-template-columns:96px 1fr;gap:20px}
-  .people,.people.two-up{grid-template-columns:1fr}
+  .people{gap:28px 12px}
+  .person{flex:0 0 calc(50% - 6px)}
+  .person .photo{width:104px}
 }
 
 /* Ações */
+.gallery-title{margin-top:64px}
+.carousel{margin-top:20px}
+.car-stage{position:relative}
+.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0;position:relative;aspect-ratio:16/9;background:var(--ink-2);overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide img.is-missing{display:none}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 32px 22px;color:#fff;font-size:1rem;line-height:1.45;background:linear-gradient(transparent,rgba(46,26,92,.9))}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(46,26,92,.28);transition:background .2s,opacity .2s}
+.car-btn:hover{background:#fff}
+.car-btn[disabled]{opacity:.35;cursor:default}
+.car-btn.prev{left:16px}
+.car-btn.next{right:16px}
+.car-btn svg{width:22px;height:22px}
+.car-dots{display:flex;justify-content:center;gap:4px;margin-top:14px}
+.car-dots button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.car-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);opacity:.5;transition:all .2s}
+.car-dots button.on::before{background:var(--ink);opacity:1;width:26px;border-radius:6px}
+@media (max-width:820px){
+  .slide{aspect-ratio:4/3}
+  .slide figcaption{padding:40px 18px 16px;font-size:.95rem}
+  .car-btn{width:40px;height:40px}
+  .car-btn.prev{left:8px}
+  .car-btn.next{right:8px}
+}
+
 .steps{list-style:none;margin:36px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .steps li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);padding:26px 24px 24px 24px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--accent-soft);font-weight:700;margin-bottom:14px}
@@ -269,10 +298,11 @@ footer .wrap>div:not(.footer-logo){align-self:center}
         <div class="person"><div class="photo"><img src="./midias/Amanda.jpeg" alt="Amanda dos Santos Silva"></div><span>Amanda dos Santos Silva</span></div>
         <div class="person"><div class="photo"><img src="./midias/Gisleia.jpeg" alt="Gisleia Soares da Silva"></div><span>Gisleia Soares da Silva</span></div>
         <div class="person"><div class="photo"><img src="./midias/Sarah.jpeg" alt="Sarah Araújo Nunes"></div><span>Sarah Araújo Nunes</span></div>
+        <div class="person"><div class="photo"><img src="./midias/davi.jpeg" alt="Davi José Fernandes dos Santos"></div><span>Davi José Fernandes dos Santos</span></div>
       </div>
 
       <h3>Apoio técnico-administrativo</h3>
-      <div class="people two-up">
+      <div class="people">
         <div class="person"><div class="photo"><img src="./midias/Francisco.png" alt="Francisco Barbosa dos Santos Melo"></div><span>Francisco Barbosa dos Santos Melo</span></div>
         <div class="person"><div class="photo"><img src="./midias/Cirleide.png" alt="Cirleide Pereira dos Santos"></div><span>Cirleide Pereira dos Santos</span></div>
       </div>
@@ -297,7 +327,38 @@ footer .wrap>div:not(.footer-logo){align-self:center}
       </div>
     </div>
 
-    <h3 style="margin-top:56px">Como a oficina acontece</h3>
+    <!-- CARROSSEL DE FOTOS
+         Para adicionar uma foto: copie um bloco <figure class="slide">...</figure>,
+         troque o src pelo arquivo da pasta ./midias/ e ajuste o alt e a legenda.
+         Os pontinhos e as setas se atualizam sozinhos. -->
+    <h3 class="gallery-title">Registros das ações</h3>
+    <div class="carousel" role="region" aria-roledescription="carrossel" aria-label="Fotos das ações">
+      <div class="car-stage">
+        <div class="car-track" tabindex="0">
+          <figure class="slide">
+            <img src="./midias/acao-1.jpeg" alt="Oficina de cine-debate na Escola Municipal de Tempo Integral Margarida Lemos" loading="lazy">
+            <figcaption>Cine-debate realizado na Escola Municipal de Tempo Integral Margarida Lemos, em Palmas/TO, em 8 de outubro de 2025. Ou versão mais curta: Cine-debate – Escola Municipal de Tempo Integral Margarida Lemos, Palmas/TO – 8 de outubro de 2025.</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="./midias/acao-2.jpeg" alt="Estudantes do 9º ano participando da oficina" loading="lazy">
+            <figcaption>Cine-debate realizado na Escola Municipal de Tempo Integral Margarida Lemos, em Palmas/TO, em 8 de outubro de 2025. Ou versão mais curta: Cine-debate – Escola Municipal de Tempo Integral Margarida Lemos, Palmas/TO – 8 de outubro de 2025.</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="./midias/acao-3.jpeg" alt="Oficina de cine-debate no Colégio Estadual Dom Alano Marie Du Noday" loading="lazy">
+            <figcaption>Oficina de Cine-debate realizada no Colégio Estadual Dom Alano Marie Du Noday, em Palmas/TO, em 18 de junho de 2026.</figcaption>
+          </figure>
+          <!-- <figure class="slide">
+            <img src="./midias/acao-4.jpg" alt="Estudantes do 1º ano do Ensino Médio participando da oficina" loading="lazy">
+            <figcaption>Seminários II: estudantes do 1º ano do Ensino Médio.</figcaption>
+          </figure> -->
+        </div>
+        <button class="car-btn prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="car-btn next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="car-dots" role="group" aria-label="Escolher foto"></div>
+    </div>
+
+    <h3 style="margin-top:64px">Como a oficina acontece</h3>
     <ol class="steps">
       <li><b>Exibição do trecho</b><p>Os estudantes assistem a um trecho selecionado do filme e identificam situações concretas de violência.</p></li>
       <li><b>Conceitos jurídicos</b><p>A equipe apresenta o que a Lei Maria da Penha prevê, os canais oficiais de denúncia e as medidas legais de proteção.</p></li>
@@ -342,13 +403,11 @@ footer .wrap>div:not(.footer-logo){align-self:center}
         <div class="card">
           <h4>Guia prático para a execução de um cine-debate</h4>
           <p>Passo a passo para organizar uma oficina como as realizadas pelo grupo.</p>
-          <!-- Troque o "#produtos" pelo link do guia (Google Drive, PDF etc.) -->
-          <a class="btn" href="https://drive.google.com/file/d/1Xp_1sT07uQs6MSnp-LY7xuOLMmBGz8T6/view?usp=drive_link" target="_blank" rel="noopener">Acessar o guia</a>
+          <a class="btn" href="https://drive.google.com/file/d/1-_kqoXeQWPkqV2Q2OcvBcoGtgF3xCHbh/view?usp=drive_link" target="_blank" rel="noopener">Acessar o guia</a>
         </div>
         <div class="card">
           <h4>Acervo audiovisual comentado de cortes do filme <em>Grandes Olhos</em></h4>
           <p>Cortes do filme com comentários sobre as formas de violência retratadas.</p>
-          <!-- Troque o "#produtos" pelo link dos vídeos (YouTube, Drive etc.) -->
           <a class="btn" href="https://drive.google.com/file/d/1lsI1BFlWFOetVUBm5eWEmj_FIWu7kQa7/view?usp=sharing" target="_blank" rel="noopener">Assistir aos vídeos</a>
         </div>
       </div>
@@ -417,13 +476,14 @@ footer .wrap>div:not(.footer-logo){align-self:center}
 
 <script>
 (function(){
-  document.querySelectorAll('.photo img').forEach(function(img){
-    var showFallback = function(){
-      img.classList.add('is-missing');
-    };
+  /* Foto ausente: esconde a imagem e mostra o fundo (iniciais ou cor lilás) */
+  document.querySelectorAll('.photo img, .slide img').forEach(function(img){
+    var showFallback = function(){ img.classList.add('is-missing'); };
     img.addEventListener('error', showFallback);
     if(img.complete && img.naturalWidth === 0){ showFallback(); }
   });
+
+  /* Logo do rodapé */
   document.querySelectorAll('.footer-logo img').forEach(function(img){
     var fallback = img.previousElementSibling;
     var showFallback = function(){
@@ -438,6 +498,53 @@ footer .wrap>div:not(.footer-logo){align-self:center}
     img.addEventListener('load', showImage);
     if(img.complete){ img.naturalWidth === 0 ? showFallback() : showImage(); }
   });
+
+  /* Carrossel */
+  document.querySelectorAll('.carousel').forEach(function(car){
+    var track = car.querySelector('.car-track');
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+    var prev = car.querySelector('.prev');
+    var next = car.querySelector('.next');
+    var dotsBox = car.querySelector('.car-dots');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dots = slides.map(function(s, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Foto ' + (i + 1) + ' de ' + slides.length);
+      b.addEventListener('click', function(){ go(i); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    function current(){
+      var step = slides[0].offsetWidth + 16;
+      return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
+    }
+    function go(i){
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth'});
+    }
+    function update(){
+      var i = current();
+      dots.forEach(function(d, k){
+        d.classList.toggle('on', k === i);
+        if(k === i){ d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); }
+      });
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    }
+    prev.addEventListener('click', function(){ go(current() - 1); });
+    next.addEventListener('click', function(){ go(current() + 1); });
+    var ticking = false;
+    track.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){ update(); ticking = false; });
+    });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  /* Menu: destaca a seção visível */
   var links = document.querySelectorAll('.nav a');
   var map = {};
   links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
